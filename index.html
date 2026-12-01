@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
-    <title>Luxury Gold | Премиум</title>
+    <title>Данияр и Асель | Свадьба</title>
     <style>
         * {
             margin: 0;
@@ -899,14 +899,13 @@
 </head>
 <body>
     <!-- Музыкальный плеер -->
-    <audio id="bgMusic" loop preload="auto">
-        <!-- ЗДЕСЬ ВСТАВЬ ССЫЛКУ НА МУЗЫКУ -->
-        <source src="https://assets.mixkit.co/music/672/672.mp3" type="audio/mpeg">
+    <audio id="bgMusic" loop preload="none">
+        <source id="musicSource" src="" type="audio/mpeg">
         Ваш браузер не поддерживает аудио.
     </audio>
     
     <!-- Кнопка управления музыкой -->
-    <button class="music-button" id="musicToggle" onclick="toggleMusic()">
+    <button class="music-button" id="musicToggle" type="button" onclick="toggleMusic()">
         <svg viewBox="0 0 24 24">
             <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
         </svg>
@@ -923,28 +922,23 @@
     <div class="container">
         <div class="card">
             <div class="content">
-                <!-- ===== НАСТРОЙКИ ===== -->
-                <!-- Имена: ДАНИЯР и АСЕЛЬ -->
-                <!-- Дата: 15 августа 2026 -->
-                <!-- Место: Ресторан "Эдем" -->
-                
                 <!-- ===== ШАПКА ===== -->
                 <div class="header">
-                    <div class="event-type">LUXURY GOLD WEDDING</div>
-                    <h1 class="couple">
+                    <div class="event-type" id="heroPre">LUXURY GOLD WEDDING</div>
+                    <h1 class="couple" id="heroNames">
                         <span class="couple-name">ДАНИЯР</span> 
                         <span>&</span> 
                         <span class="couple-name">АСЕЛЬ</span>
                     </h1>
-                    <div class="date">15 АВГУСТА 2026</div>
-                    <div class="location">Ресторан «Эдем», Алматы</div>
+                    <div class="date" id="heroDate">27 ИЮНЯ 2027</div>
+                    <div class="location" id="heroLocation">Ресторан «Эдем», Алматы</div>
                 </div>
                 
                 <div class="gold-line"></div>
                 
                 <!-- ===== ТАЙМЕР ===== -->
                 <div class="timer-section">
-                    <div class="timer-title">ДО НАЧАЛА ТОРЖЕСТВА</div>
+                    <div class="timer-title" id="timerTitle">ДО НАЧАЛА ТОРЖЕСТВА</div>
                     <div class="timer" id="timer">
                         <div class="timer-item">
                             <div class="timer-value" id="days">00</div>
@@ -966,19 +960,19 @@
                 </div>
                 
                 <!-- ===== ИСТОРИЯ ПАРЫ ===== -->
-                <div class="story-section">
-                    <h2>НАША ИСТОРИЯ</h2>
-                    <div class="story-text">
+                <div class="story-section" id="storySection">
+                    <h2 id="storyTitle">НАША ИСТОРИЯ</h2>
+                    <div class="story-text" id="storyText">
                         Мы встретились два года назад в горах Алматы. 
-                        С тех пор не расставались. И вот, 15 августа 2026 года, 
+                        С тех пор не расставались. И вот, 27 июня 2027 года, 
                         мы хотим разделить наше счастье с самыми близкими людьми.
                     </div>
                 </div>
                 
                 <!-- ===== ФОТОГАЛЕРЕЯ ===== -->
-                <div class="gallery-section">
-                    <h2>ФОТОГАЛЕРЕЯ</h2>
-                    <div class="gallery">
+                <div class="gallery-section" id="gallerySection">
+                    <h2 id="galleryTitle">ФОТОГАЛЕРЕЯ</h2>
+                    <div class="gallery" id="galleryGrid">
                         <div class="gallery-item"></div>
                         <div class="gallery-item"></div>
                         <div class="gallery-item"></div>
@@ -989,170 +983,85 @@
                 </div>
                 
                 <!-- ===== ПРОГРАММА ДНЯ ===== -->
-                <div class="schedule-section">
-                    <h2>ПРОГРАММА ДНЯ</h2>
-                    <div class="schedule-item">
-                        <div class="schedule-time">17:00</div>
-                        <div class="schedule-desc">
-                            Сбор гостей
-                            <small>Welcome-зона, приветственный напиток</small>
-                        </div>
-                    </div>
-                    <div class="schedule-item">
-                        <div class="schedule-time">18:00</div>
-                        <div class="schedule-desc">
-                            Церемония
-                            <small>Обмен клятвами и кольцами</small>
-                        </div>
-                    </div>
-                    <div class="schedule-item">
-                        <div class="schedule-time">19:00</div>
-                        <div class="schedule-desc">
-                            Банкет
-                            <small>Ужин, тосты, поздравления</small>
-                        </div>
-                    </div>
-                    <div class="schedule-item">
-                        <div class="schedule-time">21:00</div>
-                        <div class="schedule-desc">
-                            Танцы
-                            <small>DJ, живая музыка</small>
-                        </div>
-                    </div>
-                    <div class="schedule-item">
-                        <div class="schedule-time">23:00</div>
-                        <div class="schedule-desc">
-                            Торт и фейерверк
-                            <small>Сладкий стол, завершение вечера</small>
-                        </div>
-                    </div>
+                <div class="schedule-section" id="scheduleSection">
+                    <h2 id="scheduleTitle">ПРОГРАММА ДНЯ</h2>
+                    <div id="scheduleList"></div>
                 </div>
                 
                 <!-- ===== ДРЕСС-КОД ===== -->
-                <div class="dresscode-section">
-                    <h2>ДРЕСС-КОД</h2>
-                    <div class="dresscode-grid">
-                        <div class="dresscode-item">
-                            <h3>Мужчины</h3>
-                            <p>Классический костюм<br>Золотые аксессуары<br>Бабочка или галстук</p>
-                        </div>
-                        <div class="dresscode-item">
-                            <h3>Дамы</h3>
-                            <p>Вечернее платье<br>Золотые или пастельные тона<br>Удобная обувь</p>
-                        </div>
-                    </div>
+                <div class="dresscode-section" id="dresscodeSection">
+                    <h2 id="dresscodeTitle">ДРЕСС-КОД</h2>
+                    <div class="dresscode-grid" id="dresscodeGrid"></div>
                 </div>
                 
                 <!-- ===== КАЛЕНДАРЬ ===== -->
-                <div class="calendar-section">
-                    <h2>КАЛЕНДАРЬ</h2>
+                <div class="calendar-section" id="calendarSection">
+                    <h2 id="calendarTitle">КАЛЕНДАРЬ</h2>
                     <div class="calendar-container">
-                        <div class="calendar-header">АВГУСТ 2026</div>
+                        <div class="calendar-header" id="calendarHeader">ИЮНЬ 2027</div>
                         <div class="calendar-weekdays">
                             <span>ПН</span><span>ВТ</span><span>СР</span><span>ЧТ</span><span>ПТ</span><span>СБ</span><span>ВС</span>
                         </div>
-                        <div class="calendar-grid">
-                            <!-- 1 августа - суббота -->
-                            <span class="calendar-day"></span>
-                            <span class="calendar-day"></span>
-                            <span class="calendar-day"></span>
-                            <span class="calendar-day"></span>
-                            <span class="calendar-day"></span>
-                            <span class="calendar-day">1</span>
-                            <span class="calendar-day">2</span>
-                            <span class="calendar-day">3</span>
-                            <span class="calendar-day">4</span>
-                            <span class="calendar-day">5</span>
-                            <span class="calendar-day">6</span>
-                            <span class="calendar-day">7</span>
-                            <span class="calendar-day">8</span>
-                            <span class="calendar-day">9</span>
-                            <span class="calendar-day">10</span>
-                            <span class="calendar-day">11</span>
-                            <span class="calendar-day">12</span>
-                            <span class="calendar-day">13</span>
-                            <span class="calendar-day">14</span>
-                            <span class="calendar-day highlight">15</span>
-                            <span class="calendar-day">16</span>
-                            <span class="calendar-day">17</span>
-                            <span class="calendar-day">18</span>
-                            <span class="calendar-day">19</span>
-                            <span class="calendar-day">20</span>
-                            <span class="calendar-day">21</span>
-                            <span class="calendar-day">22</span>
-                            <span class="calendar-day">23</span>
-                            <span class="calendar-day">24</span>
-                            <span class="calendar-day">25</span>
-                            <span class="calendar-day">26</span>
-                            <span class="calendar-day">27</span>
-                            <span class="calendar-day">28</span>
-                            <span class="calendar-day">29</span>
-                            <span class="calendar-day">30</span>
-                            <span class="calendar-day">31</span>
-                        </div>
+                        <div class="calendar-grid" id="calendarGrid"></div>
                     </div>
                 </div>
                 
                 <!-- ===== МЕСТО ПРОВЕДЕНИЯ С КАРТАМИ ===== -->
-                <div class="venue-section">
-                    <h2>МЕСТО ПРОВЕДЕНИЯ</h2>
-                    <div class="venue-name">РЕСТОРАН «ЭДЕМ»</div>
+                <div class="venue-section" id="venueSection">
+                    <h2 id="venueTitle">МЕСТО ПРОВЕДЕНИЯ</h2>
+                    <div class="venue-name" id="venueName">РЕСТОРАН «ЭДЕМ»</div>
                     <div class="venue-address">
-                        <a href="https://2gis.kz/almaty/search/%D0%93%D0%BE%D1%80%D0%BD%D1%8B%D0%B9%20%D0%93%D0%B8%D0%B3%D0%B0%D0%BD%D1%82%2C%2015" target="_blank">
+                        <a id="venueAddressLink" href="#" target="_blank" rel="noopener noreferrer">
                             микрорайон Горный Гигант, 15, Алматы
                         </a>
                     </div>
                     
                     <div class="map-tabs">
-                        <button class="map-tab active" onclick="showMap('2gis', this)">2GIS</button>
-                        <button class="map-tab" onclick="showMap('google', this)">Google</button>
-                        <button class="map-tab" onclick="showMap('yandex', this)">Яндекс</button>
+                        <button type="button" class="map-tab active" onclick="showMap('2gis', this)">2GIS</button>
+                        <button type="button" class="map-tab" onclick="showMap('google', this)">Google</button>
+                        <button type="button" class="map-tab" onclick="showMap('yandex', this)">Яндекс</button>
                     </div>
                     
                     <div class="map-container" id="map-container">
                         <div id="map-2gis" style="display: block;">
-                            <iframe class="map-frame" 
-                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2908.142857!2d76.928!3d43.238!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDPCsDE0JzE2LjgiTiA3NsKwNTUnNDAuOCJF!5e0!3m2!1sru!2skz!4v1234567890" 
-                                allowfullscreen="" loading="lazy">
-                            </iframe>
+                            <iframe id="frame-2gis" class="map-frame" src="" allowfullscreen="" loading="lazy"></iframe>
                         </div>
                         <div id="map-google" style="display: none;">
-                            <iframe class="map-frame" 
-                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2908.142857!2d76.928!3d43.238!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDPCsDE0JzE2LjgiTiA3NsKwNTUnNDAuOCJF!5e0!3m2!1sru!2skz!4v1234567890" 
-                                allowfullscreen="" loading="lazy">
-                            </iframe>
+                            <iframe id="frame-google" class="map-frame" src="" allowfullscreen="" loading="lazy"></iframe>
                         </div>
                         <div id="map-yandex" style="display: none;">
-                            <iframe class="map-frame" 
-                                src="https://yandex.ru/map-widget/v1/?ll=76.928%2C43.238&z=16&pt=76.928,43.238,pm2blm" 
-                                allowfullscreen="" loading="lazy">
-                            </iframe>
+                            <iframe id="frame-yandex" class="map-frame" src="" allowfullscreen="" loading="lazy"></iframe>
                         </div>
                     </div>
                     
                     <div class="route-buttons">
-                        <a href="https://2gis.kz/almaty/search/%D0%93%D0%BE%D1%80%D0%BD%D1%8B%D0%B9%20%D0%93%D0%B8%D0%B3%D0%B0%D0%BD%D1%82%2C%2015" target="_blank" class="route-button">🧭 2GIS</a>
-                        <a href="https://www.google.com/maps/search/?api=1&query=43.238,76.928" target="_blank" class="route-button">🗺️ Google</a>
-                        <a href="https://yandex.ru/maps/?pt=76.928,43.238&z=16&l=map" target="_blank" class="route-button">🧭 Яндекс</a>
+                        <a id="route2gis" href="#" target="_blank" rel="noopener noreferrer" class="route-button">🧭 2GIS</a>
+                        <a id="routeGoogle" href="#" target="_blank" rel="noopener noreferrer" class="route-button">🗺️ Google</a>
+                        <a id="routeYandex" href="#" target="_blank" rel="noopener noreferrer" class="route-button">🧭 Яндекс</a>
                     </div>
                 </div>
                 
                 <!-- ===== RSVP ===== -->
-                <div class="rsvp-section">
-                    <div class="rsvp-title">ПОДТВЕРДИТЕ ПРИСУТСТВИЕ</div>
-                    <div class="rsvp-form">
+                <div class="rsvp-section" id="rsvpSection">
+                    <div class="rsvp-title" id="rsvpTitle">ПОДТВЕРДИТЕ ПРИСУТСТВИЕ</div>
+                    <form class="rsvp-form" id="rsvpForm">
                         <div class="form-group">
-                            <label class="form-label">Ваше имя</label>
-                            <input type="text" class="form-input" placeholder="Имя и фамилия">
+                            <label class="form-label" for="guestName">Ваше имя</label>
+                            <input type="text" id="guestName" class="form-input" placeholder="Имя и фамилия" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="guestPhone">Телефон</label>
+                            <input type="tel" id="guestPhone" class="form-input" placeholder="+7 (777) 123-45-67">
                         </div>
                         
                         <div class="form-group">
-                            <label class="form-label">Количество гостей</label>
-                            <select class="form-select">
-                                <option>1 гость</option>
-                                <option>2 гостя</option>
-                                <option>3 гостя</option>
-                                <option>4+ гостей</option>
+                            <label class="form-label" for="guestCount">Количество гостей</label>
+                            <select id="guestCount" class="form-select">
+                                <option value="1">1 гость</option>
+                                <option value="2">2 гостя</option>
+                                <option value="3">3 гостя</option>
+                                <option value="4+">4+ гостей</option>
                             </select>
                         </div>
                         
@@ -1160,137 +1069,496 @@
                             <label class="form-label">Будете ли вы?</label>
                             <div class="radio-group">
                                 <label class="radio-label">
-                                    <input type="radio" name="attendance" value="yes" checked> Да, с радостью
+                                    <input type="radio" name="attendance" value="Да, с радостью" checked> Да, с радостью
                                 </label>
                                 <label class="radio-label">
-                                    <input type="radio" name="attendance" value="no"> К сожалению, нет
+                                    <input type="radio" name="attendance" value="К сожалению, нет"> К сожалению, нет
                                 </label>
                             </div>
                         </div>
                         
-                        <button class="submit-button">ОТПРАВИТЬ</button>
-                    </div>
+                        <button type="submit" class="submit-button" id="submitBtn">ОТПРАВИТЬ</button>
+                        <div id="formResponse" style="margin-top: 15px; text-align: center;"></div>
+                    </form>
                 </div>
                 
                 <!-- ===== КОНТАКТЫ ===== -->
-                <div class="contacts-section">
-                    <h2>КОНТАКТЫ</h2>
-                    <div class="contacts-grid">
-                        <div class="contact-card">
-                            <div class="contact-name">ДАНИЯР</div>
-                            <div class="contact-role">ЖЕНИХ</div>
-                            <div class="contact-phone">
-                                <a href="tel:+77771112233">+7 (777) 111-22-33</a>
-                            </div>
-                            <a href="https://wa.me/77771112233" target="_blank" class="whatsapp-link">WhatsApp</a>
-                        </div>
-                        
-                        <div class="contact-card">
-                            <div class="contact-name">АСЕЛЬ</div>
-                            <div class="contact-role">НЕВЕСТА</div>
-                            <div class="contact-phone">
-                                <a href="tel:+77774445566">+7 (777) 444-55-66</a>
-                            </div>
-                            <a href="https://wa.me/77774445566" target="_blank" class="whatsapp-link">WhatsApp</a>
-                        </div>
-                    </div>
+                <div class="contacts-section" id="contactsSection">
+                    <h2 id="contactsTitle">КОНТАКТЫ</h2>
+                    <div class="contacts-grid" id="contactsGrid"></div>
                 </div>
                 
                 <!-- ===== ОРГАНИЗАТОР ===== -->
-                <div class="organizer-section">
-                    <div class="organizer-title">ОРГАНИЗАТОР</div>
-                    <a href="https://wa.me/77771234567?text=Здравствуйте!%20Вопрос%20по%20свадьбе%20ДАНИЯР%20и%20АСЕЛЬ" target="_blank" class="organizer-whatsapp">
+                <div class="organizer-section" id="organizerSection">
+                    <div class="organizer-title" id="organizerTitle">ОРГАНИЗАТОР</div>
+                    <a id="organizerWa" href="#" target="_blank" rel="noopener noreferrer" class="organizer-whatsapp">
                         <svg viewBox="0 0 24 24" width="24" height="24" fill="white">
                             <path d="M12.004 2.002c-5.522 0-10 4.478-10 10 0 1.798.487 3.555 1.412 5.086l-1.41 4.91 5.066-1.358c1.515.84 3.224 1.286 4.932 1.286 5.522 0 10-4.478 10-10s-4.478-10-10-10zm0 18.5c-1.476 0-2.93-.384-4.2-1.108l-.3-.18-3.464.93.96-3.402-.184-.312c-.777-1.322-1.188-2.847-1.188-4.428 0-4.62 3.756-8.376 8.376-8.376s8.376 3.756 8.376 8.376-3.756 8.376-8.376 8.376z"/>
                         </svg>
-                        Айгуль (организатор)
+                        <span id="organizerName">Айгуль (организатор)</span>
                     </a>
                     <div class="organizer-phone">
-                        <a href="tel:+77771234567">+7 (777) 123-45-67</a>
+                        <a id="organizerPhoneLink" href="tel:+77771234567">+7 (777) 123-45-67</a>
                     </div>
                 </div>
                 
                 <!-- ===== ФУТЕР ===== -->
-                <div class="footer">
-                    АЛМАТЫ • 15 АВГУСТА 2026
+                <div class="footer" id="footerText">
+                    АЛМАТЫ • 27 ИЮНЯ 2027
                 </div>
             </div>
         </div>
     </div>
     
     <script>
+        const EVENT_CONFIG = {
+            googleScriptUrl: "https://script.google.com/macros/s/AKfycbzyFoVaZBl6rigDBjfYiSHzwuQvmm2EyvzU1R2jFo_ni92seM0vd_E3gWc24qAKwgck/exec",
+            sheetId: "1yfsq5a9k5w5HhbQJ420YNjqfiEJgyPv4KvukPEUJYNA",
+            sheetName: "RSVP",
+            weddingLabel: "Данияр и Асель - 27.06.2027",
+
+            hero: {
+                pre: "LUXURY GOLD WEDDING",
+                namesHtml: '<span class="couple-name">ДАНИЯР</span> <span>&</span> <span class="couple-name">АСЕЛЬ</span>',
+                dateText: "27 ИЮНЯ 2027",
+                locationText: "Ресторан «Эдем», Алматы"
+            },
+
+            eventDateIso: "2027-06-27T17:00:00",
+            timerTitle: "ДО НАЧАЛА ТОРЖЕСТВА",
+
+            story: {
+                enabled: true,
+                title: "НАША ИСТОРИЯ",
+                text: "Мы встретились два года назад в горах Алматы. С тех пор не расставались. И вот, 27 июня 2027 года, мы хотим разделить наше счастье с самыми близкими людьми."
+            },
+
+            gallery: {
+                enabled: true,
+                title: "ФОТОГАЛЕРЕЯ",
+                // Если оставить пустым [], сохранятся 6 слотов из CSS (:nth-child).
+                // Если добавить URL фото — они подставятся через background-image.
+                items: []
+            },
+
+            schedule: {
+                enabled: true,
+                title: "ПРОГРАММА ДНЯ",
+                items: [
+                    { time: "17:00", title: "Сбор гостей", subtitle: "Welcome-зона, приветственный напиток" },
+                    { time: "18:00", title: "Церемония", subtitle: "Обмен клятвами и кольцами" },
+                    { time: "19:00", title: "Банкет", subtitle: "Ужин, тосты, поздравления" },
+                    { time: "21:00", title: "Танцы", subtitle: "DJ, живая музыка" },
+                    { time: "23:00", title: "Торт и фейерверк", subtitle: "Сладкий стол, завершение вечера" }
+                ]
+            },
+
+            dresscode: {
+                enabled: true,
+                title: "ДРЕСС-КОД",
+                items: [
+                    {
+                        heading: "Мужчины",
+                        textHtml: "Классический костюм<br>Золотые аксессуары<br>Бабочка или галстук"
+                    },
+                    {
+                        heading: "Дамы",
+                        textHtml: "Вечернее платье<br>Золотые или пастельные тона<br>Удобная обувь"
+                    }
+                ]
+            },
+
+            calendar: {
+                title: "КАЛЕНДАРЬ"
+            },
+
+            venue: {
+                title: "МЕСТО ПРОВЕДЕНИЯ",
+                name: "РЕСТОРАН «ЭДЕМ»",
+                address: "микрорайон Горный Гигант, 15, Алматы",
+                addressUrl: "https://2gis.kz/almaty/search/%D0%93%D0%BE%D1%80%D0%BD%D1%8B%D0%B9%20%D0%93%D0%B8%D0%B3%D0%B0%D0%BD%D1%82%2C%2015",
+                embeds: {
+                    twoGis: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2908.142857!2d76.928!3d43.238!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDPCsDE0JzE2LjgiTiA3NsKwNTUnNDAuOCJF!5e0!3m2!1sru!2skz!4v1234567890",
+                    google: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2908.142857!2d76.928!3d43.238!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDPCsDE0JzE2LjgiTiA3NsKwNTUnNDAuOCJF!5e0!3m2!1sru!2skz!4v1234567890",
+                    yandex: "https://yandex.ru/map-widget/v1/?ll=76.928%2C43.238&z=16&pt=76.928,43.238,pm2blm"
+                },
+                routes: {
+                    twoGis: "https://2gis.kz/almaty/search/%D0%93%D0%BE%D1%80%D0%BD%D1%8B%D0%B9%20%D0%93%D0%B8%D0%B3%D0%B0%D0%BD%D1%82%2C%2015",
+                    google: "https://www.google.com/maps/search/?api=1&query=43.238,76.928",
+                    yandex: "https://yandex.ru/maps/?pt=76.928,43.238&z=16&l=map"
+                }
+            },
+
+            rsvp: {
+                title: "ПОДТВЕРДИТЕ ПРИСУТСТВИЕ",
+                successMessage: "Спасибо! Ваш ответ записан ✨",
+                errorMessage: "Ошибка отправки. Свяжитесь с нами по WhatsApp."
+            },
+
+            contacts: {
+                title: "КОНТАКТЫ",
+                people: [
+                    {
+                        name: "ДАНИЯР",
+                        role: "ЖЕНИХ",
+                        phoneDisplay: "+7 (777) 111-22-33",
+                        phoneTel: "+77771112233",
+                        waPhone: "77771112233"
+                    },
+                    {
+                        name: "АСЕЛЬ",
+                        role: "НЕВЕСТА",
+                        phoneDisplay: "+7 (777) 444-55-66",
+                        phoneTel: "+77774445566",
+                        waPhone: "77774445566"
+                    }
+                ],
+                organizer: {
+                    enabled: true,
+                    title: "ОРГАНИЗАТОР",
+                    label: "Айгуль (организатор)",
+                    phoneDisplay: "+7 (777) 123-45-67",
+                    phoneTel: "+77771234567",
+                    waPhone: "77771234567",
+                    waText: "Здравствуйте! Вопрос по свадьбе ДАНИЯР и АСЕЛЬ (27.06.2027)"
+                }
+            },
+
+            footer: {
+                text: "АЛМАТЫ • 27 ИЮНЯ 2027"
+            },
+
+            music: {
+                enabled: true,
+                url: "https://assets.mixkit.co/music/672/672.mp3"
+            }
+        };
+
+        function setText(id, val) {
+            const el = document.getElementById(id);
+            if (el && val !== undefined) el.textContent = val;
+        }
+
+        function setHtml(id, val) {
+            const el = document.getElementById(id);
+            if (el && val !== undefined) el.innerHTML = val;
+        }
+
+        (function applyConfig() {
+            const { hero, timerTitle, story, gallery, schedule, dresscode, calendar, venue, rsvp, contacts, footer, music } = EVENT_CONFIG;
+
+            setText("heroPre", hero?.pre);
+            setHtml("heroNames", hero?.namesHtml);
+            setText("heroDate", hero?.dateText);
+            setText("heroLocation", hero?.locationText);
+            setText("timerTitle", timerTitle);
+
+            // История
+            const storySection = document.getElementById("storySection");
+            if (storySection) {
+                if (!story?.enabled) {
+                    storySection.style.display = "none";
+                } else {
+                    setText("storyTitle", story.title);
+                    setText("storyText", story.text);
+                }
+            }
+
+            // Галерея
+            const gallerySection = document.getElementById("gallerySection");
+            const galleryGrid = document.getElementById("galleryGrid");
+            if (gallerySection && galleryGrid) {
+                if (!gallery?.enabled) {
+                    gallerySection.style.display = "none";
+                } else {
+                    setText("galleryTitle", gallery.title);
+                    if (Array.isArray(gallery.items) && gallery.items.length > 0) {
+                        galleryGrid.innerHTML = gallery.items
+                            .map(url => `<div class="gallery-item" style="background-image: url('${url}'); background-size: cover; background-position: center;"></div>`)
+                            .join("");
+                    }
+                }
+            }
+
+            // Программа дня
+            const scheduleSection = document.getElementById("scheduleSection");
+            const scheduleList = document.getElementById("scheduleList");
+            if (scheduleSection && scheduleList) {
+                if (!schedule?.enabled || !Array.isArray(schedule.items) || !schedule.items.length) {
+                    scheduleSection.style.display = "none";
+                } else {
+                    setText("scheduleTitle", schedule.title);
+                    scheduleList.innerHTML = schedule.items.map(item => `
+                        <div class="schedule-item">
+                            <div class="schedule-time">${item.time || ""}</div>
+                            <div class="schedule-desc">
+                                ${item.title || ""}
+                                <small>${item.subtitle || ""}</small>
+                            </div>
+                        </div>
+                    `).join("");
+                }
+            }
+
+            // Дресс-код
+            const dresscodeSection = document.getElementById("dresscodeSection");
+            const dresscodeGrid = document.getElementById("dresscodeGrid");
+            if (dresscodeSection && dresscodeGrid) {
+                if (!dresscode?.enabled || !Array.isArray(dresscode.items) || !dresscode.items.length) {
+                    dresscodeSection.style.display = "none";
+                } else {
+                    setText("dresscodeTitle", dresscode.title);
+                    dresscodeGrid.innerHTML = dresscode.items.map(item => `
+                        <div class="dresscode-item">
+                            <h3>${item.heading || ""}</h3>
+                            <p>${item.textHtml || ""}</p>
+                        </div>
+                    `).join("");
+                }
+            }
+
+            // Календарь
+            if (calendar) setText("calendarTitle", calendar.title);
+
+            // Локация и карты
+            if (venue) {
+                setText("venueTitle", venue.title);
+                setText("venueName", venue.name);
+                const addrLink = document.getElementById("venueAddressLink");
+                if (addrLink) {
+                    addrLink.textContent = venue.address || "";
+                    if (venue.addressUrl) addrLink.href = venue.addressUrl;
+                }
+
+                const f2gis = document.getElementById("frame-2gis");
+                const fGoogle = document.getElementById("frame-google");
+                const fYandex = document.getElementById("frame-yandex");
+                if (f2gis && venue.embeds?.twoGis) f2gis.src = venue.embeds.twoGis;
+                if (fGoogle && venue.embeds?.google) fGoogle.src = venue.embeds.google;
+                if (fYandex && venue.embeds?.yandex) fYandex.src = venue.embeds.yandex;
+
+                const r2gis = document.getElementById("route2gis");
+                const rGoogle = document.getElementById("routeGoogle");
+                const rYandex = document.getElementById("routeYandex");
+                if (r2gis && venue.routes?.twoGis) r2gis.href = venue.routes.twoGis;
+                if (rGoogle && venue.routes?.google) rGoogle.href = venue.routes.google;
+                if (rYandex && venue.routes?.yandex) rYandex.href = venue.routes.yandex;
+            }
+
+            // RSVP
+            if (rsvp) setText("rsvpTitle", rsvp.title);
+
+            // Контакты и организатор
+            const contactsGrid = document.getElementById("contactsGrid");
+            if (contacts && contactsGrid) {
+                setText("contactsTitle", contacts.title);
+                contactsGrid.innerHTML = (contacts.people || []).map(p => `
+                    <div class="contact-card">
+                        <div class="contact-name">${p.name || ""}</div>
+                        <div class="contact-role">${p.role || ""}</div>
+                        <div class="contact-phone">
+                            <a href="tel:${p.phoneTel || ""}">${p.phoneDisplay || ""}</a>
+                        </div>
+                        <a href="https://wa.me/${p.waPhone || ""}" target="_blank" rel="noopener noreferrer" class="whatsapp-link">WhatsApp</a>
+                    </div>
+                `).join("");
+
+                const orgSection = document.getElementById("organizerSection");
+                if (orgSection) {
+                    if (!contacts.organizer?.enabled) {
+                        orgSection.style.display = "none";
+                    } else {
+                        setText("organizerTitle", contacts.organizer.title);
+                        setText("organizerName", contacts.organizer.label);
+                        const orgWa = document.getElementById("organizerWa");
+                        if (orgWa) {
+                            const msg = encodeURIComponent(contacts.organizer.waText || "Здравствуйте!");
+                            orgWa.href = `https://wa.me/${contacts.organizer.waPhone || ""}?text=${msg}`;
+                        }
+                        const orgPhone = document.getElementById("organizerPhoneLink");
+                        if (orgPhone) {
+                            orgPhone.textContent = contacts.organizer.phoneDisplay || "";
+                            orgPhone.href = `tel:${contacts.organizer.phoneTel || ""}`;
+                        }
+                    }
+                }
+            }
+
+            // Футер
+            if (footer) setText("footerText", footer.text);
+
+            // Музыка
+            const musicToggle = document.getElementById("musicToggle");
+            const soundWave = document.getElementById("soundWave");
+            const musicSource = document.getElementById("musicSource");
+            const bgMusic = document.getElementById("bgMusic");
+            if (bgMusic) {
+                if (!music?.enabled || !music?.url) {
+                    if (musicToggle) musicToggle.style.display = "none";
+                    if (soundWave) soundWave.style.display = "none";
+                } else if (musicSource) {
+                    musicSource.src = music.url;
+                    bgMusic.load();
+                }
+            }
+        })();
+
+        // Автоматический календарь
+        (function renderCalendar() {
+            const d = new Date(EVENT_CONFIG.eventDateIso);
+            if (Number.isNaN(d.getTime())) return;
+
+            const months = [
+                "ЯНВАРЬ", "ФЕВРАЛЬ", "МАРТ", "АПРЕЛЬ", "МАЙ", "ИЮНЬ",
+                "ИЮЛЬ", "АВГУСТ", "СЕНТЯБРЬ", "ОКТЯБРЬ", "НОЯБРЬ", "ДЕКАБРЬ"
+            ];
+            const dayNum = d.getDate();
+            const monthIdx = d.getMonth();
+            const year = d.getFullYear();
+
+            setText("calendarHeader", `${months[monthIdx]} ${year}`);
+
+            const grid = document.getElementById("calendarGrid");
+            if (!grid) return;
+
+            const firstDay = new Date(year, monthIdx, 1).getDay();
+            const offset = firstDay === 0 ? 6 : firstDay - 1;
+            const daysInMonth = new Date(year, monthIdx + 1, 0).getDate();
+
+            let html = "";
+            for (let i = 0; i < offset; i++) {
+                html += '<span class="calendar-day"></span>';
+            }
+            for (let i = 1; i <= daysInMonth; i++) {
+                const cls = i === dayNum ? "calendar-day highlight" : "calendar-day";
+                html += `<span class="${cls}">${i}</span>`;
+            }
+            grid.innerHTML = html;
+        })();
+
         // Таймер
-        (function() {
-            const weddingDate = new Date(2026, 7, 15, 18, 0, 0);
-            
+        (function initTimer() {
+            const weddingDate = new Date(EVENT_CONFIG.eventDateIso).getTime();
+
             function updateTimer() {
-                const now = new Date();
-                const diff = weddingDate - now;
-                
-                if (diff <= 0) {
-                    document.getElementById('days').textContent = '00';
-                    document.getElementById('hours').textContent = '00';
-                    document.getElementById('minutes').textContent = '00';
-                    document.getElementById('seconds').textContent = '00';
+                const daysEl = document.getElementById("days");
+                const hoursEl = document.getElementById("hours");
+                const minutesEl = document.getElementById("minutes");
+                const secondsEl = document.getElementById("seconds");
+                if (!daysEl || !hoursEl || !minutesEl || !secondsEl) return;
+
+                const diff = weddingDate - Date.now();
+                if (Number.isNaN(weddingDate) || diff <= 0) {
+                    daysEl.textContent = "00";
+                    hoursEl.textContent = "00";
+                    minutesEl.textContent = "00";
+                    secondsEl.textContent = "00";
                     return;
                 }
-                
+
                 const days = Math.floor(diff / (1000 * 60 * 60 * 24));
                 const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
                 const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
                 const seconds = Math.floor((diff % (1000 * 60)) / 1000);
-                
-                document.getElementById('days').textContent = days < 10 ? '0' + days : days;
-                document.getElementById('hours').textContent = hours < 10 ? '0' + hours : hours;
-                document.getElementById('minutes').textContent = minutes < 10 ? '0' + minutes : minutes;
-                document.getElementById('seconds').textContent = seconds < 10 ? '0' + seconds : seconds;
+
+                daysEl.textContent = String(days).padStart(2, "0");
+                hoursEl.textContent = String(hours).padStart(2, "0");
+                minutesEl.textContent = String(minutes).padStart(2, "0");
+                secondsEl.textContent = String(seconds).padStart(2, "0");
             }
-            
+
             updateTimer();
             setInterval(updateTimer, 1000);
         })();
-        
+
         // Переключение карт
         function showMap(mapType, element) {
-            document.getElementById('map-2gis').style.display = 'none';
-            document.getElementById('map-google').style.display = 'none';
-            document.getElementById('map-yandex').style.display = 'none';
-            document.getElementById('map-' + mapType).style.display = 'block';
-            
-            const tabs = document.querySelectorAll('.map-tab');
-            tabs.forEach(tab => tab.classList.remove('active'));
-            element.classList.add('active');
+            ["2gis", "google", "yandex"].forEach(type => {
+                const block = document.getElementById("map-" + type);
+                if (block) block.style.display = type === mapType ? "block" : "none";
+            });
+
+            document.querySelectorAll(".map-tab").forEach(tab => tab.classList.remove("active"));
+            if (element) element.classList.add("active");
         }
-        
-        // Управление музыкой
+
+        // Управление музыкой (только по нажатию на кнопку)
         let isPlaying = false;
-        const audio = document.getElementById('bgMusic');
-        const musicButton = document.getElementById('musicToggle');
-        const soundWave = document.getElementById('soundWave');
-        
-        // Пытаемся автоматически включить музыку
-        document.addEventListener('click', function initAudio() {
-            if (!isPlaying) {
-                audio.play().then(() => {
-                    isPlaying = true;
-                    musicButton.classList.add('playing');
-                    soundWave.classList.add('playing');
-                }).catch(e => console.log('Автовоспроизведение заблокировано'));
-            }
-            document.removeEventListener('click', initAudio);
-        }, { once: true });
-        
+        const audio = document.getElementById("bgMusic");
+        const musicButton = document.getElementById("musicToggle");
+        const soundWave = document.getElementById("soundWave");
+
         function toggleMusic() {
+            if (!audio || !musicButton) return;
             if (isPlaying) {
                 audio.pause();
-                musicButton.classList.remove('playing');
-                soundWave.classList.remove('playing');
+                musicButton.classList.remove("playing");
+                if (soundWave) soundWave.classList.remove("playing");
+                isPlaying = false;
             } else {
-                audio.play();
-                musicButton.classList.add('playing');
-                soundWave.classList.add('playing');
+                audio.play().then(() => {
+                    musicButton.classList.add("playing");
+                    if (soundWave) soundWave.classList.add("playing");
+                    isPlaying = true;
+                }).catch(() => {
+                    musicButton.classList.remove("playing");
+                    if (soundWave) soundWave.classList.remove("playing");
+                    isPlaying = false;
+                });
             }
-            isPlaying = !isPlaying;
+        }
+
+        // Отправка RSVP в Google Таблицу
+        const rsvpForm = document.getElementById("rsvpForm");
+        if (rsvpForm) {
+            rsvpForm.addEventListener("submit", async function (e) {
+                e.preventDefault();
+
+                const submitBtn = document.getElementById("submitBtn");
+                const respBox = document.getElementById("formResponse");
+                const originalText = submitBtn ? submitBtn.textContent : "ОТПРАВИТЬ";
+
+                const attendance = document.querySelector('input[name="attendance"]:checked')?.value || "";
+
+                const formData = {
+                    sheetId: EVENT_CONFIG.sheetId,
+                    sheetName: EVENT_CONFIG.sheetName || "RSVP",
+                    name: document.getElementById("guestName")?.value.trim() || "",
+                    phone: document.getElementById("guestPhone")?.value.trim() || "",
+                    guests: document.getElementById("guestCount")?.value || "",
+                    attendance,
+                    message: attendance ? `Присутствие: ${attendance}` : "",
+                    wedding: EVENT_CONFIG.weddingLabel
+                };
+
+                if (submitBtn) {
+                    submitBtn.textContent = "ОТПРАВКА...";
+                    submitBtn.disabled = true;
+                }
+
+                try {
+                    await fetch(EVENT_CONFIG.googleScriptUrl, {
+                        method: "POST",
+                        mode: "no-cors",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(formData)
+                    });
+
+                    if (respBox) {
+                        respBox.textContent = EVENT_CONFIG.rsvp?.successMessage || "Спасибо! Ваш ответ записан ✨";
+                    }
+                    this.reset();
+                } catch (error) {
+                    if (respBox) {
+                        respBox.textContent = EVENT_CONFIG.rsvp?.errorMessage || "Ошибка отправки. Свяжитесь с нами по WhatsApp.";
+                    }
+                } finally {
+                    if (submitBtn) {
+                        submitBtn.textContent = originalText;
+                        submitBtn.disabled = false;
+                    }
+                }
+            });
         }
     </script>
 </body>
