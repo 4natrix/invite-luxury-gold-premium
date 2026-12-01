@@ -360,36 +360,39 @@
         }
         
         /* ===== ПРОГРАММА ДНЯ ===== */
-        .schedule-section {
-            margin: 50px 0;
-        }
-        
         .schedule-item {
-            display: flex;
-            align-items: flex-start;
-            gap: 30px;
-            padding: 20px 0;
-            border-bottom: 1px dashed rgba(212, 175, 55, 0.2);
-        }
-        
-        .schedule-time {
-            font-size: 24px;
-            font-weight: 600;
-            color: #d4af37;
-            min-width: 120px;
-        }
-        
-        .schedule-desc {
-            font-size: 18px;
-            color: #f0e6d2;
-        }
-        
-        .schedule-desc small {
-            display: block;
-            color: #a18f72;
-            font-size: 16px;
-            margin-top: 5px;
-        }
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.schedule-time {
+  flex: 0 0 84px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  align-self: stretch;
+}
+
+.schedule-desc {
+  flex: 1;
+}
+
+@media (max-width: 520px) {
+  .schedule-item {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 8px;
+  }
+
+  .schedule-time {
+    flex: none;
+    align-self: auto;
+    width: auto;
+  }
+}
         
         /* ===== ДРЕСС-КОД ===== */
         .dresscode-section {
@@ -1118,7 +1121,7 @@
             weddingLabel: "Данияр и Асель - 27.06.2027",
 
             hero: {
-                pre: "LUXURY GOLD WEDDING",
+                pre: "Приглашение на свадьбу",
                 namesHtml: '<span class="couple-name">ДАНИЯР</span> <span>&</span> <span class="couple-name">АСЕЛЬ</span>',
                 dateText: "27 ИЮНЯ 2027",
                 locationText: "Ресторан «Эдем», Алматы"
